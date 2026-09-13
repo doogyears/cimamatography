@@ -20,6 +20,6 @@ addEventListener('hashchange',sync);render();sync();
 
 const exhibitionGallery=document.querySelector('.exhibition-gallery');
 if(exhibitionGallery){works.filter(work=>Object.hasOwn(catalogue,work.id)).forEach(work=>{const card=document.createElement('button');card.className='card';card.innerHTML=`<span class="image-wrap"><img src="${wallPath(work.id)}" alt="${work.title}" loading="lazy" width="600" height="800"></span><span class="caption"><strong>${work.title}</strong></span>`;card.onclick=()=>{opener=card;location.hash=`work-${work.id}`};exhibitionGallery.append(card)});
-document.querySelector('.exhibition-toggle').onclick=function(){const expanded=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',String(!expanded));exhibitionGallery.hidden=expanded;this.textContent=expanded?'Explore the exhibition ↓':'Close exhibition works ↑'};
+document.querySelector('.exhibition-toggle').onclick=function(){this.setAttribute('aria-expanded','true');exhibitionGallery.hidden=false;exhibitionGallery.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
 
 }
