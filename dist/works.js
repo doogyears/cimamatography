@@ -24,3 +24,5 @@ const namedWorks={
 works.forEach(work=>{if(namedWorks[work.number])work.title=namedWorks[work.number];if(work.category==='drawing')work.collection='Muha and his dog Leya'});
 const additionalSpecs={'01':'20 × 30 cm','10':'30 × 20 cm','11':'15 × 15 cm'};
 works.forEach(work=>{if(additionalSpecs[work.number])Object.assign(work,{medium:'Acrylic on canvas',size:additionalSpecs[work.number]})});
+
+Object.assign(works.find(work=>work.id==='4361'),{title:'Dawn',medium:'Felt',size:'27 × 27 cm'});
