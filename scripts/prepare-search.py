@@ -38,7 +38,7 @@ for name,(title,desc) in meta.items():
  s.title.string=title;s.find('meta',attrs={'name':'description'})['content']=desc
  for el in s.select('link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"], meta[name="robots"]'):el.decompose()
  url=base+'/'+name
- graph=[person,site,{'@type':'ProfilePage' if name=='about' else 'CollectionPage' if name in ['works','projects','exhibitions'] else 'ContactPage','@id':url+'#page','url':url,'name':title,'description':desc,'inLanguage':'en','isPartOf':{'@id':site['@id']},'about':{'@id':person['@id']},**({'mainEntity':{'@id':person['@id']}} if name=='about' else {})}]
+ graph=[person,site,{'@type':'ProfilePage' if name=='about' else 'CollectionPage' if name in ['works','projects','exhibitions','press'] else 'ContactPage','@id':url+'#page','url':url,'name':title,'description':desc,'inLanguage':'en','isPartOf':{'@id':site['@id']},'about':{'@id':person['@id']},**({'mainEntity':{'@id':person['@id']}} if name=='about' else {})}]
  if name=='works':graph.extend(schemawork(w) for w in works)
  if name in ['press','projects','about']:
   press=json.loads((root/'scripts/press.json').read_text())
