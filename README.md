@@ -14,3 +14,7 @@ Exhibition selection currently uses the eleven documented catalogue entries (twe
 Original JPG/RAF, generated full-resolution masters and print exports stay outside the published site. Print postcards are developed separately from original RAW; never use the generated wall images for print reproduction.
 
 Sites project identity and static directory are in `.openai/hosting.json`. Preserve the existing project and audience when publishing.
+
+## Pages
+
+`/` and `/works` show the gallery. `/exhibitions`, `/projects`, `/about`, and `/contact` are standalone static pages. Shared assets and menu links use root-relative URLs so the site can move to cimamatography.com without rewriting links. The custom domain is proposed, not connected.
