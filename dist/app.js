@@ -23,3 +23,28 @@ if(exhibitionGallery){works.filter(work=>Object.hasOwn(catalogue,work.id)).forEa
 document.querySelector('.exhibition-toggle').onclick=function(){this.setAttribute('aria-expanded','true');exhibitionGallery.hidden=false;exhibitionGallery.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
 
 }
+
+// Keep the full archive readable without JavaScript; enhance its links into filters.
+const projectSections = document.querySelector('.project-jumps');
+if (projectSections) {
+ const panels = [...document.querySelectorAll('.project-grid > article')];
+ const choices = [{id:'all',label:'All'}, ...[...projectSections.querySelectorAll('a')].map(a=>({id:a.hash.slice(1),label:a.textContent}))];
+ projectSections.replaceChildren();
+ function selectProject(id, updateUrl=false) {
+  if (!choices.some(choice=>choice.id===id)) id='all';
+  panels.forEach(panel=>{panel.hidden=id!=='all'&&panel.id!==id});
+  projectSections.querySelectorAll('button').forEach(button=>{
+   const selected=button.dataset.project===id;
+   button.setAttribute('aria-pressed',String(selected));
+   button.classList.toggle('active',selected);
+  });
+  if(updateUrl) history.replaceState(null,'',location.pathname+location.search+(id==='all'?'':'#'+id));
+ }
+ choices.forEach(choice=>{
+  const button=document.createElement('button');button.type='button';button.dataset.project=choice.id;button.textContent=choice.label;
+  button.onclick=()=>selectProject(choice.id,true);projectSections.append(button);
+ });
+ selectProject(location.hash.slice(1));
+ addEventListener('hashchange',()=>selectProject(location.hash.slice(1)));
+ addEventListener('popstate',()=>selectProject(location.hash.slice(1)));
+}
