@@ -85,5 +85,10 @@ if(previewLinks.length){
  });
 
 // Show close-button focus only after keyboard navigation, not when opening a photo.
-addEventListener('keydown',event=>{if(event.key==='Tab')document.querySelector('.preview-close')?.classList.add('keyboard-focus')});
-addEventListener('pointerdown',()=>document.querySelector('.preview-close')?.classList.remove('keyboard-focus'));
+addEventListener('keydown',event=>{if(event.key==='Tab')document.querySelectorAll('.preview-close,.artwork-preview .close').forEach(button=>button.classList.add('keyboard-focus'))});
+addEventListener('pointerdown',()=>document.querySelectorAll('.preview-close,.artwork-preview .close').forEach(button=>button.classList.remove('keyboard-focus')));
+
+if(dialog?.classList.contains('artwork-preview')){
+ dialog.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowLeft'?-1:1)}});
+ dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close()}});
+}
