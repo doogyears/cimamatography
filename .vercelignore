@@ -1,7 +1,7 @@
-works/
-output/
-tmp/
-.git/
-.openai/
-.sites-runtime/
+/works/
+/output/
+/tmp/
+/.git/
+/.openai/
+/.sites-runtime/
 raw-cleanup-report.json
