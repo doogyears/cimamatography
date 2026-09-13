@@ -5,3 +5,5 @@ raw-cleanup-report.json
 
 tmp/
 output/
+
+.vercel/
