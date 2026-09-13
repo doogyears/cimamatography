@@ -48,3 +48,20 @@ if (projectSections) {
  addEventListener('hashchange',()=>selectProject(location.hash.slice(1)));
  addEventListener('popstate',()=>selectProject(location.hash.slice(1)));
 }
+
+const previewLinks=[...document.querySelectorAll('.project-images a')];
+if(previewLinks.length){
+ const preview=document.createElement('dialog');preview.className='image-preview';preview.setAttribute('aria-label','Image preview');
+ const closePreview=document.createElement('button');closePreview.type='button';closePreview.className='preview-close';closePreview.setAttribute('aria-label','Close image preview');closePreview.textContent='×';
+ const photo=document.createElement('img');photo.className='preview-photo';
+ preview.append(closePreview,photo);document.body.append(preview);
+ let previewOpener;
+ function dismissPreview(){preview.close();document.body.classList.remove('locked');previewOpener?.focus()}
+ closePreview.onclick=dismissPreview;
+ preview.addEventListener('cancel',event=>{event.preventDefault();dismissPreview()});
+ preview.addEventListener('click',event=>{if(event.target===preview)dismissPreview()});
+ previewLinks.forEach(link=>link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();previewOpener=link;photo.src=link.href;photo.alt=link.querySelector('img')?.alt||'Portfolio image';preview.showModal();document.body.classList.add('locked');closePreview.focus();
+ }));
+}
