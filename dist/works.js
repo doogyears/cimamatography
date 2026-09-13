@@ -32,3 +32,5 @@ works.filter(work=>work.category==='textile').forEach(work=>{work.size='27 × 27
 
 const sunsetIndex=works.findIndex(work=>work.id==='4369');
 if(sunsetIndex!==-1)works.push(...works.splice(sunsetIndex,1));
+const sleepingIndex=works.findIndex(work=>work.id==='4371');
+if(sleepingIndex!==-1)works.push(...works.splice(sleepingIndex,1));
