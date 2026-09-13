@@ -20,7 +20,7 @@ def card(w):
  return f'<a class="card" href="/works/{w["id"]}" data-work="{w["id"]}"><span class="image-wrap"><img src="/images/wall/{w["id"]}.webp" alt="{esc(w["title"])} — sima omarkulova" loading="lazy" width="600" height="800"><span class="open-mark" aria-hidden="true">↗</span></span><span class="caption"><strong>{esc(w["title"])}</strong></span><span class="card-category {"collection-caption" if w.get("collection") else ""}">{esc(caption)}</span></a>'
 meta={
  'works':('Works — sima omarkulova','Explore paintings, felt works and the drawing collection Muha and his dog Leya by Sima (Symbat) Omarkulova, artist and writer from Almaty.'),
- 'about':('sima omarkulova (Symbat Omarkulova) — Artist & Writer','Meet Sima Omarkulova (Symbat Omarkulova; Сима Омаркулова, Сымбат Омаркулова), an Almaty artist, writer and co-creator of TARTPA.'),
+ 'about':('sima omarkulova — Artist & Writer','Meet Sima Omarkulova (Symbat Omarkulova; Сима Омаркулова, Сымбат Омаркулова), an Almaty artist, writer and co-creator of TARTPA.'),
  'exhibitions':('Erikken · Staying Alive — sima omarkulova','Explore Erikken / Staying Alive, an exhibition by Sima Omarkulova at Tereze coffee, Almaty. Read the illustrated guide and discover paintings and felt works.'),
  'projects':('Books, Cinema & Projects — sima omarkulova','Books, illustration, cinema-themed paper products, film photography and women’s cinema projects by Sima Omarkulova, co-creator of TARTPA.'),
  'contact':('Contact — sima omarkulova','Contact Sima Omarkulova about artworks, illustration, books and creative collaborations. Find her email and official social profile.')}
@@ -31,8 +31,9 @@ for name,(title,desc) in meta.items():
   if s.noscript:s.noscript.decompose()
   if not s.select_one('.artist-intro'):
    s.select_one('.intro h1').insert_after(BeautifulSoup('<p class="artist-intro">Paintings, felt and drawings by sima omarkulova, an artist and writer from Almaty. <a class="inline-link" href="/about">Meet the artist ↗</a></p>','html.parser'))
- if name=='about' and not s.select_one('#artist-identity'):
-  s.select_one('#about .section-columns > div').insert(0,BeautifulSoup('<div id="artist-identity"><p>My full name is Symbat Omarkulova. I work as sima omarkulova and share my projects as cimamatography.</p><p lang="ru">Сима Омаркулова (полное имя — Сымбат Омаркулова) — художница и писательница из Алматы, Казахстана. Работает с живописью, войлоком, иллюстрацией и детскими книгами; соосновательница TARTPA.</p></div>','html.parser'))
+ if name=='about':
+  identity=s.select_one('#artist-identity')
+  if identity:identity.decompose()
  s.title.string=title;s.find('meta',attrs={'name':'description'})['content']=desc
  for el in s.select('link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"], meta[name="robots"]'):el.decompose()
  url=base+'/'+name
