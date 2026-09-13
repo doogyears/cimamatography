@@ -1,0 +1,18 @@
+const works=[
+ ['4354','painting',['4328']],['4353','painting',['4329']],['4334','painting',['4330','4331']],['4337','painting',[]],['4339','painting',['4342']],['4343','painting',[]],['4345','painting',['4346']],['4347','painting',['4349']],['4350','painting',[]],['4351','painting',[]],['4352','painting',[]],['4355','textile',[]],['4356','textile',['4360']],['4358','textile',[]],['4361','textile',[]],['4364','drawing',['4363']],['4365','drawing',[]],['4366','drawing',[]],['4367','drawing',[]],['4368','drawing',[]],['4369','drawing',[]],['4370','drawing',[]],['4371','drawing',[]]
+].map(([id,category,extras],i)=>({id,category,images:[id,...extras],number:String(i>=14?i+2:i+1).padStart(2,'0')}));
+
+const catalogue={
+ '4334':{title:'joy is free',medium:'Acrylic on canvas',size:'100 × 60 cm',year:'2025'},
+ '4345':{title:'don’t smile, it’s a serious world',medium:'Acrylic on canvas',size:'15 × 15 cm',year:'2026'},
+ '4347':{title:'now smile',medium:'Acrylic on canvas',size:'15 × 15 cm',year:'2026'},
+ '4343':{title:'loves me, you, him, her, them',medium:'Acrylic on canvas',size:'45 × 55 cm',year:'2026'},
+ '4337':{title:'It was never Coca-Cola',medium:'Acrylic on canvas',size:'70 × 45 cm',year:'2026'},
+ '4353':{title:'Pick me, pick me',medium:'Acrylic on canvas',size:'80 × 60 cm',year:'2026'},
+ '4339':{title:'Apke chai',medium:'Acrylic on canvas',size:'60 × 60 cm',year:'2026'},
+ '4350':{title:'Tears for aral sea',medium:'Acrylic on canvas',size:'20 × 20 cm'},
+ '4358':{title:'Tears on felt',medium:'Felt',size:'27 × 25 cm'},
+ '4355':{title:'Sisterhood',medium:'Felt',size:'25 × 25 cm'},
+ '4356':{title:'on being alone',medium:'Felt',size:'27 × 27 cm — each',description:'Diptych'}
+};
+works.forEach(w=>Object.assign(w,{title:`Work ${w.number}`},catalogue[w.id]||{}));

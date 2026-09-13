@@ -2,3 +2,6 @@ works/
 .DS_Store
 .sites-runtime/
 raw-cleanup-report.json
+
+tmp/
+output/
