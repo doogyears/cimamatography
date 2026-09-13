@@ -26,3 +26,5 @@ const additionalSpecs={'01':'20 × 30 cm','10':'30 × 20 cm','11':'15 × 15 cm'}
 works.forEach(work=>{if(additionalSpecs[work.number])Object.assign(work,{medium:'Acrylic on canvas',size:additionalSpecs[work.number]})});
 
 Object.assign(works.find(work=>work.id==='4361'),{title:'Dawn',medium:'Felt',size:'27 × 27 cm'});
+
+works.filter(work=>work.category==='textile').forEach(work=>{work.size=work.id==='4356'?'27 × 27 cm — each':'27 × 27 cm'});
