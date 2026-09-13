@@ -83,3 +83,7 @@ if(previewLinks.length){
  carousel.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();display(position+(event.key==='ArrowLeft'?-1:1))}});
  display(0);
  });
+
+// Show close-button focus only after keyboard navigation, not when opening a photo.
+addEventListener('keydown',event=>{if(event.key==='Tab')document.querySelector('.preview-close')?.classList.add('keyboard-focus')});
+addEventListener('pointerdown',()=>document.querySelector('.preview-close')?.classList.remove('keyboard-focus'));
