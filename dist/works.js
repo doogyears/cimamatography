@@ -39,3 +39,5 @@ const feltOrder=['4356','4360','4355','4358','4361'];
 const orderedFelt=works.filter(work=>work.category==='textile').sort((a,b)=>feltOrder.indexOf(a.id)-feltOrder.indexOf(b.id));
 let feltPosition=0;
 works.forEach((work,index)=>{if(work.category==='textile')works[index]=orderedFelt[feltPosition++]});
+
+works.forEach(work=>{work.year='2026';if(work.category==='drawing')work.medium='Colored pencils on paper'});
