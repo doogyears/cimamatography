@@ -19,6 +19,7 @@ def card(w):
  caption=' · '.join(x for x in [w.get('medium',labels[w['category']]),w.get('collection'),w.get('size')] if x)
  return f'<a class="card" href="/works/{w["id"]}" data-work="{w["id"]}"><span class="image-wrap"><img src="/images/wall/{w["id"]}.webp" alt="{esc(w["title"])} — sima omarkulova" loading="lazy" width="600" height="800"><span class="open-mark" aria-hidden="true">↗</span></span><span class="caption"><strong>{esc(w["title"])}</strong></span><span class="card-category {"collection-caption" if w.get("collection") else ""}">{esc(caption)}</span></a>'
 meta={
+ 'press':('Press & Interviews — sima omarkulova','Selected media coverage of sima omarkulova, Salem, Almaty!, Meet Batyr and TARTPA in Tengrinews, Manshuq, Vremya and The Village Kazakhstan.'),
  'works':('Works — sima omarkulova','Explore paintings, felt works and the drawing collection Muha and his dog Leya by Sima (Symbat) Omarkulova, artist and writer from Almaty.'),
  'about':('sima omarkulova — Artist & Writer','Meet sima omarkulova (Symbat Omarkulova; Сима Омаркулова, Сымбат Омаркулова), an Almaty artist, writer and co-creator of TARTPA.'),
  'exhibitions':('Erikken · Staying Alive — sima omarkulova','Explore Erikken / Staying Alive, an exhibition by sima omarkulova at Tereze coffee, Almaty. Read the illustrated guide and discover paintings and felt works.'),
@@ -39,6 +40,13 @@ for name,(title,desc) in meta.items():
  url=base+'/'+name
  graph=[person,site,{'@type':'ProfilePage' if name=='about' else 'CollectionPage' if name in ['works','projects','exhibitions'] else 'ContactPage','@id':url+'#page','url':url,'name':title,'description':desc,'inLanguage':'en','isPartOf':{'@id':site['@id']},'about':{'@id':person['@id']},**({'mainEntity':{'@id':person['@id']}} if name=='about' else {})}]
  if name=='works':graph.extend(schemawork(w) for w in works)
+ if name in ['press','projects','about']:
+  press=json.loads((root/'scripts/press.json').read_text())
+  graph[0]={**person,'subjectOf':[{'@type':'Article','url':entry[3],'name':entry[2],'publisher':{'@type':'Organization','name':entry[0]}} for entry in press]}
+ if name=='projects':
+  for title,year,coauthor,illustrator,citations in [('Знакомьтесь! Батыр','2022',None,'Aigerim Amanchiyeva',[press[1][3],press[2][3]]),('Сәлем, Алматы!','2023','Gulnar Nauryzbai','Katya Bolatova',[press[0][3]])]:
+   graph.append({'@type':'Book','name':title,'datePublished':year,'url':base+'/projects#books','author':[{'@id':person['@id']}]+([{'@type':'Person','name':coauthor}] if coauthor else []),'illustrator':{'@type':'Person','name':illustrator},'citation':citations})
+
  tags=f'<link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:site_name" content="sima omarkulova"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{base}/images/wall/4337.webp"><meta property="og:image:alt" content="It was never Coca-Cola by sima omarkulova"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)}</script>'
  s.head.append(BeautifulSoup(tags,'html.parser'));p.write_text(str(s))
 # Homepage duplicates the works gallery; canonical consolidates it with /works.
@@ -59,7 +67,7 @@ urls=[base+'/'+n for n in meta]+[base+'/works/'+w['id'] for w in works]
 llms='# sima omarkulova\n\n> Official portfolio of sima omarkulova (full name: Symbat Omarkulova), artist and writer from Almaty, Kazakhstan. Russian names: Сима Омаркулова and Сымбат Омаркулова. Also known online as cimamatography.\n\nShe works with painting, felt, illustration, children’s books and cinema-themed projects, and co-runs TARTPA.\n\n## Portfolio\n'+''.join(f'- [{t}]({base}/{n}): {d}\n' for n,(t,d) in meta.items())+'\n## Artworks\n'+''.join(f'- [{w["title"]}]({base}/works/{w["id"]}): {schemawork(w)["description"]}\n' for w in works)+'\n## Source material\n- [Exhibition brochure]('+base+'/documents/erikken-brochure.pdf): original illustrated exhibition guide.\n- [Original portfolio](https://radiocimamatography.tilda.ws/): earlier artist portfolio.\n- [Instagram](https://www.instagram.com/cimamatography/): artist’s social profile.\n\nArtwork numbers are portfolio references, not titles when a title has not been supplied. The exhibition guide lists 16 September – 25 October without a year; no year is inferred.\n'
 (dist/'llms.txt').write_text(llms)
 full=llms+'\n## Portfolio text\n'
-for name in ['about','projects','exhibitions','contact']:
+for name in ['about','projects','exhibitions','contact','press']:
  s=BeautifulSoup((dist/name/'index.html').read_text(),'html.parser');full+='\n### '+name.title()+'\nSource: '+base+'/'+name+'\n\n'+s.main.get_text(' ',strip=True)+'\n'
 (dist/'llms-full.txt').write_text(full)
 print(f'Generated metadata, {len(works)} artwork pages, sitemap and LLM reference files.')
