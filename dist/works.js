@@ -29,3 +29,6 @@ works.forEach(work=>{if(additionalSpecs[work.number])Object.assign(work,{medium:
 Object.assign(works.find(work=>work.id==='4361'),{title:'Dawn',medium:'Felt',size:'27 × 27 cm'});
 
 works.filter(work=>work.category==='textile').forEach(work=>{work.size='27 × 27 cm'});
+
+const sunsetIndex=works.findIndex(work=>work.id==='4369');
+if(sunsetIndex!==-1)works.push(...works.splice(sunsetIndex,1));
