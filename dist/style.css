@@ -7,3 +7,5 @@
 .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:45px 0}.exhibition-text h3{font-size:26px;font-weight:400}.exhibition-text details{border-top:1px solid #deddd6;padding:23px 0}.exhibition-text summary{font-size:23px;cursor:pointer}.reading-copy{max-width:720px}.brochure-spread{width:100%;height:auto;margin-top:25px}.reader-prompt{letter-spacing:2px;font-size:15px!important}.project-grid article{border-top:1px solid #deddd6;padding:20px 0}.contact-section h2{max-width:750px}@media(max-width:650px){.theme-grid{grid-template-columns:1fr;gap:15px}}
 
 .inline-link{text-decoration:underline;text-underline-offset:3px}.inline-link:hover{color:#827153}
+
+.collection-caption{white-space:nowrap;font-size:clamp(7px,.7vw,10px)}@media(max-width:650px){.collection-caption{font-size:7.5px}}

@@ -16,3 +16,9 @@ const catalogue={
  '4356':{title:'on being alone',medium:'Felt',size:'27 × 27 cm — each',description:'Diptych'}
 };
 works.forEach(w=>Object.assign(w,{title:`Work ${w.number}`},catalogue[w.id]||{}));
+
+const namedWorks={
+ '01':'Close your eyes and listen to the soundtrak of your life',
+ '17':'Preparing for a walk','18':'Walking in the park','19':'Collecting the poop','20':'Praying','21':'Playing the ball','22':'Enjoying the sunset','23':'Gratitude','24':'Sleeping'
+};
+works.forEach(work=>{if(namedWorks[work.number])work.title=namedWorks[work.number];if(work.category==='drawing')work.collection='Muha and his dog Leya'});
