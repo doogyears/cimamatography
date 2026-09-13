@@ -22,3 +22,5 @@ const namedWorks={
  '17':'Preparing for a walk','18':'Walking in the park','19':'Collecting the poop','20':'Praying','21':'Playing the ball','22':'Enjoying the sunset','23':'Gratitude','24':'Sleeping'
 };
 works.forEach(work=>{if(namedWorks[work.number])work.title=namedWorks[work.number];if(work.category==='drawing')work.collection='Muha and his dog Leya'});
+const additionalSpecs={'01':'20 × 30 cm','10':'30 × 20 cm','11':'15 × 15 cm'};
+works.forEach(work=>{if(additionalSpecs[work.number])Object.assign(work,{medium:'Acrylic on canvas',size:additionalSpecs[work.number]})});
