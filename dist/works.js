@@ -34,3 +34,8 @@ const sunsetIndex=works.findIndex(work=>work.id==='4369');
 if(sunsetIndex!==-1)works.push(...works.splice(sunsetIndex,1));
 const sleepingIndex=works.findIndex(work=>work.id==='4371');
 if(sleepingIndex!==-1)works.push(...works.splice(sleepingIndex,1));
+
+const feltOrder=['4356','4360','4355','4358','4361'];
+const orderedFelt=works.filter(work=>work.category==='textile').sort((a,b)=>feltOrder.indexOf(a.id)-feltOrder.indexOf(b.id));
+let feltPosition=0;
+works.forEach((work,index)=>{if(work.category==='textile')works[index]=orderedFelt[feltPosition++]});
