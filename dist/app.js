@@ -65,3 +65,17 @@ if(previewLinks.length){
   event.preventDefault();previewOpener=link;photo.src=link.href;photo.alt=link.querySelector('img')?.alt||'Portfolio image';preview.showModal();document.body.classList.add('locked');closePreview.focus();
  }));
 }
+
+ document.querySelectorAll('.book-carousel').forEach(carousel=>{
+ const slides=[...carousel.querySelectorAll('figure')];let position=0;
+ if(slides.length<2)return;
+ carousel.setAttribute('role','region');carousel.setAttribute('aria-label','Book photos');carousel.setAttribute('aria-roledescription','carousel');
+ const controls=document.createElement('div');controls.className='book-carousel-controls';
+ const previous=document.createElement('button'),next=document.createElement('button'),status=document.createElement('span');
+ previous.type=next.type='button';previous.textContent='←';next.textContent='→';previous.setAttribute('aria-label','Previous book photo');next.setAttribute('aria-label','Next book photo');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
+ controls.append(previous,status,next);carousel.append(controls);
+ function display(index){position=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{slide.hidden=i!==position});status.textContent=`${position+1} / ${slides.length}`}
+ previous.onclick=()=>display(position-1);next.onclick=()=>display(position+1);
+ carousel.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();display(position+(event.key==='ArrowLeft'?-1:1))}});
+ display(0);
+ });
