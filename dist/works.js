@@ -50,4 +50,4 @@ let paintingPosition=0;
 works.forEach((work,index)=>{if(work.category==='painting')works[index]=orderedPaintings[paintingPosition++]});
 
 const feltPricesUSD={'4356':225,'4360':225,'4355':250,'4358':250,'4361':250};
-works.forEach(work=>{if(work.category==='drawing')work.priceUSD=120;else if(work.category==='textile')work.priceUSD=feltPricesUSD[work.id]});
+works.forEach(work=>{if(work.category==='textile')work.priceUSD=feltPricesUSD[work.id]});
