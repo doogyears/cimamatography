@@ -15,12 +15,14 @@ def schemawork(w):
  d['description']=' · '.join(x for x in [w.get('medium',labels[w['category']]),w.get('size'),w.get('collection'),w.get('description')] if x)
  if w.get('collection'):d['isPartOf']={'@type':'CreativeWorkSeries','name':w['collection']}
  return d
+def price(w):
+ return f'${w["priceUSD"]:,} USD' if w.get("priceUSD") else ''
 def card(w):
  caption=' · '.join(x for x in [w.get('medium',labels[w['category']]),w.get('collection'),w.get('size')] if x)
- return f'<a class="card" href="/works/{w["id"]}" data-work="{w["id"]}"><span class="image-wrap"><img src="/images/wall/{w["id"]}.webp" alt="{esc(w["title"])} — sima omarkulova" loading="lazy" width="600" height="800"><span class="open-mark" aria-hidden="true">↗</span></span><span class="caption"><strong>{esc(w["title"])}</strong></span><span class="card-category {"collection-caption" if w.get("collection") else ""}">{esc(caption)}</span></a>'
+ return f'<a class="card" href="/works/{w["id"]}" data-work="{w["id"]}"><span class="image-wrap"><img src="/images/wall/{w["id"]}.webp" alt="{esc(w["title"])} — sima omarkulova" loading="lazy" width="600" height="800"><span class="open-mark" aria-hidden="true">↗</span></span><span class="caption"><strong>{esc(w["title"])}</strong></span><span class="card-category {"collection-caption" if w.get("collection") else ""}">{esc(caption)}</span>{chr(60)+'span class="work-price">'+price(w)+'</span>' if w.get("priceUSD") else ""}</a>'
 meta={
  'press':('Press & Interviews — sima omarkulova','Selected media coverage of sima omarkulova, Salem, Almaty!, Meet Batyr and TARTPA in Tengrinews, Manshuq, Vremya and The Village Kazakhstan.'),
- 'works':('Works — sima omarkulova','Explore paintings, felt works and the drawing collection Muha and his dog Leya by Sima (Symbat) Omarkulova, artist and writer from Almaty.'),
+ 'works':('Works — sima omarkulova','Explore paintings, felt works and the drawing collection Muha and his dog Praya by Sima (Symbat) Omarkulova, artist and writer from Almaty.'),
  'about':('sima omarkulova — Artist & Writer','Meet sima omarkulova (Symbat Omarkulova; Сима Омаркулова, Сымбат Омаркулова), an Almaty artist, writer and co-creator of TARTPA.'),
  'exhibitions':('Erikken · Staying Alive — sima omarkulova','Explore Erikken / Staying Alive, an exhibition by sima omarkulova at Tereze coffee, Almaty. Read the illustrated guide and discover paintings and felt works.'),
  'projects':('Books, Cinema & Projects — sima omarkulova','Books, illustration, cinema-themed paper products, film photography and women’s cinema projects by sima omarkulova, co-creator of TARTPA.'),
@@ -59,6 +61,7 @@ for w in works:
  for prop,val in [('og:title',title),('og:description',desc),('og:url',url),('og:image',base+'/images/wall/'+w['id']+'.webp'),('og:image:alt',title)]:s.find('meta',property=prop)['content']=val
  s.find('script',type='application/ld+json').string=json.dumps({'@context':'https://schema.org','@graph':[person,site,schemawork(w),{'@type':'WebPage','url':url,'name':title,'mainEntity':{'@id':schemawork(w)['@id']},'isPartOf':{'@id':site['@id']}}]},ensure_ascii=False)
  details=''.join(f'<p>{esc(w[k])}</p>' for k in ['medium','size','year','collection','description'] if w.get(k))
+ if w.get('priceUSD'):details+=f'<p class="work-price">{price(w)}</p>'
  s.main.append(BeautifulSoup(f'<article class="portfolio-section"><a class="text-link" href="/works">← All works</a><div class="section-columns"><div><img style="width:100%;height:auto" src="/images/wall/{w["id"]}.webp" alt="{esc(title)}" width="600" height="800">'+f'</div><div><p class="eyebrow">WORK {w["number"]} · {labels[w["category"]]}</p><h1 class="artwork-title">{esc(w["title"])}</h1><p>by <a class="inline-link" href="/about">sima omarkulova</a></p>{details}<a class="text-link" href="/contact">Enquire about this work ↗</a></div></div></article>','html.parser'))
  p=dist/'works'/w['id'];p.mkdir(exist_ok=True);(p/'index.html').write_text(str(s))
 urls=[base+'/'+n for n in meta]+[base+'/works/'+w['id'] for w in works]
