@@ -43,7 +43,7 @@ works.forEach((work,index)=>{if(work.category==='textile')works[index]=orderedFe
 
 works.forEach(work=>{work.year='2026';if(work.category==='drawing')work.medium='Colored pencils on paper'});
 
-const paintingPricesUSD={'4353':850,'4337':950,'4334':850,'4339':650,'4343':550,'4354':250,'4351':250,'4350':200,'4345':150,'4347':150,'4352':150};
+const paintingPricesUSD={'4353':850,'4337':950,'4334':850,'4339':650,'4343':750,'4354':250,'4351':250,'4350':200,'4345':150,'4347':150,'4352':150};
 works.filter(work=>work.category==='painting').forEach(work=>{work.priceUSD=paintingPricesUSD[work.id]});
 const orderedPaintings=works.filter(work=>work.category==='painting').sort((a,b)=>b.priceUSD-a.priceUSD);
 let paintingPosition=0;
