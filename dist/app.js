@@ -1,4 +1,5 @@
-if(location.pathname.replace(/\/$/,'')==='/projects'&&['#illustrations','#paintings'].includes(location.hash))location.replace(location.hash==='#illustrations'?'/works#illustrations':'/#paintings');
+if(location.pathname==='/'&&['#about','#paintings'].includes(location.hash))location.replace('/about'+location.hash);
+if(location.pathname.replace(/\/$/,'')==='/projects'&&['#illustrations','#paintings'].includes(location.hash))location.replace(location.hash==='#illustrations'?'/works#illustrations':'/about#paintings');
 const formatWorkPrice=work=>work.priceUSD ? `$${work.priceUSD.toLocaleString('en-US')} USD` : '';
 const wallPath=id=>`/images/wall/${id}.webp`;
 
@@ -101,5 +102,5 @@ const siteMenu=document.querySelector('.site-menu');
 if(siteMenu){
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&siteMenu.open){siteMenu.open=false;siteMenu.querySelector('summary').focus()}});
  siteMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{siteMenu.open=false}));
- siteMenu.addEventListener('toggle',()=>{siteMenu.querySelector('summary').setAttribute('aria-label',siteMenu.open?'Close navigation':'Open navigation');document.querySelector('main').inert=siteMenu.open;document.querySelector('footer').inert=siteMenu.open});
+ siteMenu.addEventListener('toggle',()=>{siteMenu.querySelector('summary').setAttribute('aria-label',siteMenu.open?'Close navigation':'Open navigation');document.querySelector('main').inert=siteMenu.open;if(document.querySelector('footer'))document.querySelector('footer').inert=siteMenu.open});
 }

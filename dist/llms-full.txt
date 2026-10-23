@@ -7,7 +7,7 @@ She works with painting, felt, illustration, children’s books and cinema-theme
 ## Portfolio
 - [Press & Interviews — sima omarkulova](https://cimamatography.com/press): Selected media coverage of sima omarkulova, Salem, Almaty!, Meet Batyr and TARTPA in Tengrinews, Manshuq, Vremya and The Village Kazakhstan.
 - [Works — sima omarkulova](https://cimamatography.com/works): Explore paintings, felt works and the drawing collection Muha and his dog Praya by Sima (Symbat) Omarkulova, artist and writer from Almaty.
-- [sima omarkulova — Artist & Writer](https://cimamatography.com/): Meet sima omarkulova (Symbat Omarkulova; Сима Омаркулова, Сымбат Омаркулова), an Almaty artist, writer and co-creator of TARTPA.
+- [sima omarkulova — Artist & Writer](https://cimamatography.com/about): Meet sima omarkulova (Symbat Omarkulova; Сима Омаркулова, Сымбат Омаркулова), an Almaty artist, writer and co-creator of TARTPA.
 - [Erikken · Staying Alive — sima omarkulova](https://cimamatography.com/exhibitions): Explore Erikken / Staying Alive, an exhibition by sima omarkulova at Tereze coffee, Almaty. Read the illustrated guide and discover paintings and felt works.
 - [Books, Cinema & Projects — sima omarkulova](https://cimamatography.com/projects): Books, illustration, cinema-themed paper products, film photography and women’s cinema projects by sima omarkulova, co-creator of TARTPA.
 - [Contact — sima omarkulova](https://cimamatography.com/contact): Contact sima omarkulova about artworks, illustration, books and creative collaborations. Find her email and official social profile.
@@ -48,7 +48,7 @@ Artwork numbers are portfolio references, not titles when a title has not been s
 ## Portfolio text
 
 ### About
-Source: https://cimamatography.com/
+Source: https://cimamatography.com/about
 
 ABOUT Salem, I’m sima. I am an artist and a writer from Almaty, Kazakhstan. I do illustration, paint on canvases, work with felt, and write books for kids, as well as co-run a small gallery shop called TARTPA! , Also, I create cinema-themed paper products and run a movie club dedicated to women making films. Nice to meet you! On the printed works presented by TARTPA “…minimalism, humour and references to national ornament…” Aizere Malaisarova, Village Kazakhstan · 11 October 2021 ↗ Excerpt translated from Russian. Selected press & interviews ↗
 
@@ -72,6 +72,6 @@ Source: https://cimamatography.com/press
 
 IN THE PRESS Stories & conversations Selected coverage of sima omarkulova, her books and TARTPA. Read the original reporting and interviews below. Tengrinews · 2023-04-21 Сәлем, Алматы! Coverage of the illustrated Almaty guide, co-written by sima omarkulova and Gulnar Nauryzbai, with illustrations by Katya Bolatova. On Salem, Almaty! “…a true declaration of love for Almaty…” Tengrinews · 21 April 2023 ↗ Excerpt translated from Russian. Read on Tengrinews ↗ Manshuq · 2022-08-12 Знакомьтесь! Батыр A conversation with sima omarkulova and the book’s creative team about telling Batyrkhan Shukenov’s story to young readers. Read on Manshuq ↗ Время · 2022-08-15 Настоящий Батыр A report from the book launch in Almaty’s Botanical Garden, where sima omarkulova read her story to children. On sima omarkulova’s writing in Meet Batyr “…write simply and clearly about the artist’s childhood…” Yulia Zeng, Время · 15 August 2022 ↗ Excerpt translated from Russian. Read on Время ↗ The Village Kazakhstan TARTPA An interview with TARTPA co-founder sima omarkulova about local references, printed products and love for her city and country. On the printed works presented by TARTPA “…minimalism, humour and references to national ornament…” Aizere Malaisarova, Village Kazakhstan · 11 October 2021 ↗ Excerpt translated from Russian. Read on The Village Kazakhstan ↗
 
-## Paintings on Home
+## Paintings on About
 Paintings To be honest, I cannot gather into words my practice. But maybe that is okay? I love colours, plain language, and unpolished, naive, simple gestures.
 ## Illustrations in Works
