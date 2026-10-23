@@ -128,3 +128,20 @@ if(heroSlides.length>1){
  motion.addEventListener('change',()=>{paused=motion.matches;updateSlideshow()});
  updateSlideshow();
 }
+
+// Non-book project galleries remain one swipeable row, with the same image previews.
+document.querySelectorAll('.project-grid > article:not(#books) > .project-images').forEach((strip,index)=>{
+ if(strip.querySelectorAll('figure').length<2)return;
+ strip.classList.add('project-carousel');strip.id=`project-carousel-${index}`;
+ const title=strip.closest('article').querySelector('h3')?.textContent||'Project';
+ strip.setAttribute('role','region');strip.setAttribute('aria-label',`${title} photos`);strip.tabIndex=0;
+ const controls=document.createElement('div');controls.className='project-carousel-controls';
+ const previous=document.createElement('button'),next=document.createElement('button');
+ previous.type=next.type='button';previous.textContent='←';next.textContent='→';
+ previous.setAttribute('aria-label',`Previous ${title} photos`);next.setAttribute('aria-label',`Next ${title} photos`);
+ previous.setAttribute('aria-controls',strip.id);next.setAttribute('aria-controls',strip.id);
+ const move=direction=>strip.scrollBy({left:direction*(strip.querySelector('figure').getBoundingClientRect().width+20),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ previous.onclick=()=>move(-1);next.onclick=()=>move(1);
+ strip.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowLeft'?-1:1)}});
+ controls.append(previous,next);strip.after(controls);
+});
