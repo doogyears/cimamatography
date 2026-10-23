@@ -32,3 +32,6 @@ dialog.artwork-preview{inset:0;width:min(1100px,92vw);height:86vh;max-height:86v
 .home-hero h1{top:28px;left:40px;bottom:auto;right:110px;font-size:clamp(32px,5vw,76px)}
 @media(max-width:600px){.home-hero h1{top:27px;left:20px;right:78px;bottom:auto;font-size:clamp(24px,6.5vw,38px)}}
 .site-menu:not([open]) nav{display:none}
+.home-page #about h2{margin-bottom:0}
+.home-page #about .section-columns{row-gap:24px}
+.home-page #about .section-columns>div>p:first-child{margin-top:0}
