@@ -24,7 +24,7 @@ for p in dist.rglob('index.html'):
   header.append(BeautifulSoup('''<a class="wordmark" aria-label="sima omarkulova — home" href="/">sima omarkulova</a><details class="site-menu"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Main navigation"><a href="/">Home</a><a href="/works">Works</a><a href="/exhibitions">Exhibitions</a><a href="/projects">Projects</a><a href="/press">Press</a><a href="/contact">Contact</a></nav></details>''','html.parser'))
  for a in page.select('a[href="/about"]'):a['href']='/#about'
  for script in page.select('script[src^="/app.js"]'):script['src']='/app.js?v=studio-home'
- for css in page.select('link[href^="/style.css"]'):css['href']='/style.css?v=studio-home'
+ for css in page.select('link[href^="/style.css"]'):css['href']='/style.css?v=studio-home-top'
  for ld in page.select('script[type="application/ld+json"]'):ld.string=ld.string.replace(base+'/about',base+'/')
  p.write_text(str(page))
 sitemap=dist/'sitemap.xml';sitemap.write_text(sitemap.read_text().replace(base+'/about',base+'/'))
