@@ -136,14 +136,18 @@ document.querySelectorAll('.project-grid > article:not(#books) > .project-images
  const title=strip.closest('article').querySelector('h3')?.textContent||'Project';
  strip.setAttribute('role','region');strip.setAttribute('aria-label',`${title} photos`);strip.tabIndex=0;
  const controls=document.createElement('div');controls.className='project-carousel-controls';
- const previous=document.createElement('button'),next=document.createElement('button');
- previous.type=next.type='button';previous.textContent='←';next.textContent='→';
- previous.setAttribute('aria-label',`Previous ${title} photos`);next.setAttribute('aria-label',`Next ${title} photos`);
- previous.setAttribute('aria-controls',strip.id);next.setAttribute('aria-controls',strip.id);
- const move=direction=>strip.scrollBy({left:direction*(strip.querySelector('figure').getBoundingClientRect().width+20),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
- previous.onclick=()=>move(-1);next.onclick=()=>move(1);
- strip.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowLeft'?-1:1)}});
- controls.append(previous,next);strip.after(controls);
+ const slides=[...strip.querySelectorAll('figure')];let stops=[];
+ function updateDots(){let nearest=0;stops.forEach((x,i)=>{if(Math.abs(x-strip.scrollLeft)<Math.abs(stops[nearest]-strip.scrollLeft))nearest=i});[...controls.children].forEach((dot,i)=>dot.setAttribute('aria-current',String(i===nearest)))}
+ function buildDots(){
+  if(!strip.clientWidth)return;
+  const step=slides[0].getBoundingClientRect().width+parseFloat(getComputedStyle(strip).gap),max=strip.scrollWidth-strip.clientWidth;
+  stops=[0];for(let x=step;x<max-1;x+=step)stops.push(x);if(max>1)stops.push(max);
+  controls.replaceChildren();controls.hidden=max<=1;
+  stops.forEach((x,i)=>{const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',`${title}: photo group ${i+1}`);dot.setAttribute('aria-controls',strip.id);dot.onclick=()=>strip.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});controls.append(dot)});updateDots();
+ }
+ strip.addEventListener('scroll',updateDots,{passive:true});
+ strip.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const direction=event.key==='ArrowLeft'?-1:1;strip.scrollBy({left:direction*slides[0].getBoundingClientRect().width,behavior:'smooth'})}});
+ strip.after(controls);new ResizeObserver(buildDots).observe(strip);buildDots();
 });
 
 const aboutPhoto=document.querySelector('.about-portrait img'),aboutCopy=document.querySelector('.about-copy');
