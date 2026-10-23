@@ -93,3 +93,11 @@ if(dialog?.classList.contains('artwork-preview')){
  dialog.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowLeft'?-1:1)}});
  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close()}});
 }
+
+// The native disclosure stays usable without JavaScript; Escape restores focus.
+const siteMenu=document.querySelector('.site-menu');
+if(siteMenu){
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&siteMenu.open){siteMenu.open=false;siteMenu.querySelector('summary').focus()}});
+ siteMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{siteMenu.open=false}));
+ siteMenu.addEventListener('toggle',()=>{siteMenu.querySelector('summary').setAttribute('aria-label',siteMenu.open?'Close navigation':'Open navigation');document.querySelector('main').inert=siteMenu.open;document.querySelector('footer').inert=siteMenu.open});
+}

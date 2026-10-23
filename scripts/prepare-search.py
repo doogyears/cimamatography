@@ -73,3 +73,5 @@ for name in ['about','projects','exhibitions','contact','press']:
  s=BeautifulSoup((dist/name/'index.html').read_text(),'html.parser');full+='\n### '+name.title()+'\nSource: '+base+'/'+name+'\n\n'+s.main.get_text(' ',strip=True)+'\n'
 (dist/'llms-full.txt').write_text(full)
 print(f'Generated metadata, {len(works)} artwork pages, sitemap and LLM reference files.')
+
+subprocess.run([__import__("sys").executable,str(root/"scripts/prepare-home.py")],check=True)
