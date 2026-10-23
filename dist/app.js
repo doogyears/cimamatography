@@ -145,3 +145,19 @@ document.querySelectorAll('.project-grid > article:not(#books) > .project-images
  strip.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowLeft'?-1:1)}});
  controls.append(previous,next);strip.after(controls);
 });
+
+const aboutPhoto=document.querySelector('.about-portrait img'),aboutCopy=document.querySelector('.about-copy');
+if(aboutPhoto&&aboutCopy){
+ let fittingFrame;
+ const fitBiography=()=>{
+  cancelAnimationFrame(fittingFrame);fittingFrame=requestAnimationFrame(()=>{
+   aboutCopy.style.removeProperty('height');aboutCopy.style.removeProperty('--bio-scale');
+   if(innerWidth<=760)return;
+   const height=aboutPhoto.getBoundingClientRect().height;if(!height)return;
+   let scale=1;aboutCopy.style.height=`${height}px`;
+   while(aboutCopy.scrollHeight>height+1&&scale>.7){scale-=.02;aboutCopy.style.setProperty('--bio-scale',scale.toFixed(2))}
+   if(aboutCopy.scrollHeight>height+1)aboutCopy.style.height='auto';
+  });
+ };
+ new ResizeObserver(fitBiography).observe(aboutPhoto);aboutPhoto.addEventListener('load',fitBiography);addEventListener('resize',fitBiography);fitBiography();
+}
