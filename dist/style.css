@@ -38,3 +38,4 @@ dialog.artwork-preview{inset:0;width:min(1100px,92vw);height:86vh;max-height:86v
 .works-illustrations[hidden],.gallery[hidden]{display:none}.works-illustrations h2,.home-paintings h2{font-size:clamp(36px,5vw,64px);font-weight:400;letter-spacing:-.03em;margin:0 0 24px}.works-illustrations .project-images,.home-paintings .project-images{margin-top:36px}.filters{flex-wrap:wrap}
 .works-illustrations{padding-top:0}.works-illustrations .project-images{margin-top:0}
 .home-page .home-hero{height:100svh;min-height:0;max-height:none}.about-page #about .section-columns{row-gap:24px}.about-page #about h1{margin-bottom:0}.about-page #about .section-columns>div>p:first-child{margin-top:0}
+.site-menu nav{color:#304ed5}
