@@ -1,6 +1,6 @@
 if(location.pathname==='/'&&['#about','#paintings'].includes(location.hash))location.replace('/about'+location.hash);
 if(location.pathname.replace(/\/$/,'')==='/projects'&&['#illustrations','#paintings'].includes(location.hash))location.replace(location.hash==='#illustrations'?'/works#illustrations':'/about#paintings');
-const formatWorkPrice=work=>work.priceUSD ? `$${work.priceUSD.toLocaleString('en-US')} USD${work.sold?' · sold':''}` : '';
+const formatWorkPrice=work=>work.priceUSD ? `$${work.priceUSD.toLocaleString('en-US')} USD${work.sold?` · sold${work.soldTo?' to '+work.soldTo:''}`:''}` : '';
 const wallPath=id=>`/images/wall/${id}.webp`;
 
 const labels={painting:'Painting',textile:'Felt',drawing:'Drawing'};

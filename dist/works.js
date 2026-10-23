@@ -53,3 +53,5 @@ const feltPricesUSD={'4356':225,'4360':225,'4355':250,'4358':250,'4361':250};
 works.forEach(work=>{if(work.category==='textile')work.priceUSD=feltPricesUSD[work.id]});
 
 works.find(work=>work.id==='4345').sold=true;
+
+works.find(work=>work.id==='4345').soldTo='dani';
