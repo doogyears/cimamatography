@@ -39,3 +39,4 @@ dialog.artwork-preview{inset:0;width:min(1100px,92vw);height:86vh;max-height:86v
 .works-illustrations{padding-top:0}.works-illustrations .project-images{margin-top:0}
 .home-page .home-hero{height:100svh;min-height:0;max-height:none}.about-page #about .section-columns{row-gap:24px}.about-page #about h1{margin-bottom:0}.about-page #about .section-columns>div>p:first-child{margin-top:0}
 .site-menu nav{color:#304ed5}
+.home-hero>.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 900ms ease-in-out}.home-hero>.hero-slide.is-active{opacity:1}.slideshow-toggle{position:absolute;bottom:22px;right:28px;z-index:2;color:white;background:#0003;border:0;border-radius:2px;padding:8px 12px;font:12px Arial,sans-serif}.slideshow-toggle[hidden]{display:none}@media(prefers-reduced-motion:reduce){.home-hero>.hero-slide{transition:none}}

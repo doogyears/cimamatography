@@ -7,7 +7,9 @@ s=BeautifulSoup((dist/'about/index.html').read_text(),'html.parser')
 s.body['class']=['home-page']
 s.main.clear()
 if s.footer:s.footer.decompose()
-hero='''<section class="home-hero" aria-label="sima omarkulova’s studio"><img src="/images/studio-1600.webp" srcset="/images/studio-800.webp 800w, /images/studio-1600.webp 1600w, /images/studio-2400.webp 2400w" sizes="100vw" width="3637" height="2433" fetchpriority="high" alt="Paintings, drawings and art materials in sima omarkulova’s studio"/><h1>sima omarkulova</h1></section>'''
+slides=[('studio','Paintings, drawings and art materials in sima omarkulova’s studio'),('studio-painting','sima painting on the studio floor'),('studio-dog','A dog beside paintings and brushes in the studio'),('studio-canvases','Colourful paintings arranged in the studio')]
+photos=''.join(f'<img class="hero-slide {"is-active" if i==0 else ""}" {"src" if i==0 else "data-src"}="/images/{stem}-1600.webp" {"srcset" if i==0 else "data-srcset"}="/images/{stem}-800.webp 800w, /images/{stem}-1600.webp 1600w, /images/{stem}-2400.webp 2400w" sizes="100vw" width="3637" height="2433" {"fetchpriority=high" if i==0 else "decoding=async"} alt="{alt}" aria-hidden="{str(i!=0).lower()}"/>' for i,(stem,alt) in enumerate(slides))
+hero=f'<section class="home-hero" aria-label="Studio photographs">{photos}<h1>sima omarkulova</h1><button class="slideshow-toggle" aria-label="Pause slideshow" hidden>Pause</button></section>'
 s.main.insert(0,BeautifulSoup(hero,'html.parser'))
 about=BeautifulSoup((dist/'about/index.html').read_text(),'html.parser')
 if not about.select_one('#paintings'):about.main.append(BeautifulSoup((root/'scripts/home-paintings.html').read_text(),'html.parser'))
@@ -28,8 +30,8 @@ for p in dist.rglob('index.html'):
   header.clear();header['class']=['site-header']
   header.append(BeautifulSoup('''<a class="wordmark" aria-label="sima omarkulova — home" href="/">sima omarkulova</a><details class="site-menu"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Main navigation"><a href="/">Home</a><a href="/works">Works</a><a href="/exhibitions">Exhibitions</a><a href="/projects">Projects</a><a href="/press">Press</a><a href="/contact">Contact</a><a href="/about">About</a></nav></details>''','html.parser'))
  for a in page.select('a[href="/#about"]'):a['href']='/about'
- for script in page.select('script[src^="/app.js"]'):script['src']='/app.js?v=about-page'
- for css in page.select('link[href^="/style.css"]'):css['href']='/style.css?v=blue-menu'
+ for script in page.select('script[src^="/app.js"]'):script['src']='/app.js?v=studio-slideshow'
+ for css in page.select('link[href^="/style.css"]'):css['href']='/style.css?v=studio-slideshow'
  p.write_text(str(page))
 sitemap=dist/'sitemap.xml';sitemap.write_text(sitemap.read_text().replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+base+'/</loc></url>'))
 
