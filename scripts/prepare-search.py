@@ -16,7 +16,7 @@ def schemawork(w):
  if w.get('collection'):d['isPartOf']={'@type':'CreativeWorkSeries','name':w['collection']}
  return d
 def price(w):
- return f'${w["priceUSD"]:,} USD' if w.get("priceUSD") else ''
+ return (f'${w["priceUSD"]:,} USD'+(' · sold' if w.get('sold') else '')) if w.get("priceUSD") else ''
 def card(w):
  caption=' · '.join(x for x in [w.get('medium',labels[w['category']]),w.get('collection'),w.get('size'),price(w)] if x)
  return f'<a class="card" href="/works/{w["id"]}" data-work="{w["id"]}"><span class="image-wrap"><img src="/images/wall/{w["id"]}.webp" alt="{esc(w["title"])} — sima omarkulova" loading="lazy" width="600" height="800"><span class="open-mark" aria-hidden="true">↗</span></span><span class="caption"><strong>{esc(w["title"])}</strong></span><span class="card-category {"collection-caption" if w.get("collection") else ""}">{esc(caption)}</span></a>'
