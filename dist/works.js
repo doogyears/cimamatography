@@ -55,3 +55,5 @@ works.forEach(work=>{if(work.category==='textile')work.priceUSD=feltPricesUSD[wo
 works.find(work=>work.id==='4345').sold=true;
 
 works.find(work=>work.id==='4345').soldTo='dani';
+
+['4350','4352'].forEach(id=>works.find(work=>work.id===id).sold=true);
