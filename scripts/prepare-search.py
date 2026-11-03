@@ -33,8 +33,7 @@ for name,(title,desc) in meta.items():
  if name=='works':
   s.select_one('#works .gallery').clear(); s.select_one('#works .gallery').append(BeautifulSoup(''.join(map(card,works)),'html.parser'))
   if s.noscript:s.noscript.decompose()
-  if not s.select_one('.artist-intro'):
-   s.select_one('.intro h1').insert_after(BeautifulSoup('<p class="artist-intro">Paintings, felt and drawings by sima omarkulova, an artist and writer from Almaty. <a class="inline-link" href="/about">Meet the artist ↗</a></p>','html.parser'))
+  for intro in s.select('.artist-intro'):intro.decompose()
  if name=='about':
   identity=s.select_one('#artist-identity')
   if identity:identity.decompose()
