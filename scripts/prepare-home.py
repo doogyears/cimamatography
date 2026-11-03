@@ -30,8 +30,11 @@ for p in dist.rglob('index.html'):
   header.clear();header['class']=['site-header']
   header.append(BeautifulSoup('''<a class="wordmark" aria-label="sima omarkulova — home" href="/">sima omarkulova</a><details class="site-menu"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Main navigation"><a href="/">Home</a><a href="/works">Works</a><a href="/exhibitions">Exhibitions</a><a href="/projects">Projects</a><a href="/press">Press</a><a href="/contact">Contact</a><a href="/about">About</a></nav></details>''','html.parser'))
  for a in page.select('a[href="/#about"]'):a['href']='/about'
- for script in page.select('script[src^="/app.js"]'):script['src']='/app.js?v=sold-to-dani'
+ for script in page.select('script[src^="/app.js"]'):script['src']='/app.js?v=prices-dog-20261103'
  for css in page.select('link[href^="/style.css"]'):css['href']='/style.css?v=preview-captions'
+ for script in page.select('script[src^="/works.js"]'):script['src']='/works.js?v=prices-20261103'
+ for icon in page.select('link[rel="icon"],link[rel="apple-touch-icon"]'):icon.decompose()
+ page.head.append(BeautifulSoup('<link rel="icon" type="image/x-icon" href="/favicon.ico?v=dog-20261103"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=dog-20261103"><link rel="apple-touch-icon" sizes="180x180" href="/favicon.png?v=dog-20261103">','html.parser'))
  p.write_text(str(page))
 sitemap=dist/'sitemap.xml';sitemap.write_text(sitemap.read_text().replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+base+'/</loc></url>'))
 
