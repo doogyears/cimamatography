@@ -7,7 +7,7 @@ s=BeautifulSoup((dist/'about/index.html').read_text(),'html.parser')
 s.body['class']=['home-page']
 s.main.clear()
 if s.footer:s.footer.decompose()
-slides=[('studio','Paintings, drawings and art materials in sima omarkulova’s studio'),('studio-painting-right','sima painting on the studio floor'),('studio-dog','A dog beside paintings and brushes in the studio'),('studio-canvases','Colourful paintings arranged in the studio')]
+slides=[('studio','Paintings, drawings and art materials in sima omarkulova’s studio'),('studio-dog','A dog beside paintings and brushes in the studio'),('studio-canvases','Colourful paintings arranged in the studio')]
 photos=''.join(f'<img class="hero-slide {"is-active" if i==0 else ""}" {"src" if i==0 else "data-src"}="/images/{stem}-1600.webp" {"srcset" if i==0 else "data-srcset"}="/images/{stem}-800.webp 800w, /images/{stem}-1600.webp 1600w, /images/{stem}-2400.webp 2400w" sizes="100vw" width="{2433 if stem=='studio-painting-right' else 3637}" height="{3637 if stem=='studio-painting-right' else 2433}" {"fetchpriority=high" if i==0 else "decoding=async"} alt="{alt}" aria-hidden="{str(i!=0).lower()}"/>' for i,(stem,alt) in enumerate(slides))
 hero=f'<section class="home-hero" aria-label="Studio photographs">{photos}<h1>sima omarkulova</h1></section>'
 s.main.insert(0,BeautifulSoup(hero,'html.parser'))
