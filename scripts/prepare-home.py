@@ -30,7 +30,7 @@ for p in dist.rglob('index.html'):
   header.clear();header['class']=['site-header']
   header.append(BeautifulSoup('''<a class="wordmark" aria-label="sima omarkulova — home" href="/">sima omarkulova</a><details class="site-menu"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Main navigation"><a href="/">Home</a><a href="/works">Works</a><a href="/exhibitions">Exhibitions</a><a href="/projects">Projects</a><a href="/press">Press</a><a href="/contact">Contact</a><a href="/about">About</a></nav></details>''','html.parser'))
  for a in page.select('a[href="/#about"]'):a['href']='/about'
- for script in page.select('script[src^="/app.js"]'):script['src']='/app.js?v=prices-dog-20261103'
+ for script in page.select('script[src^="/app.js"]'):script['src']='/app.js?v=sold-only'
  for css in page.select('link[href^="/style.css"]'):css['href']='/style.css?v=preview-captions'
  for script in page.select('script[src^="/works.js"]'):script['src']='/works.js?v=prices-20261103'
  for icon in page.select('link[rel="icon"],link[rel="apple-touch-icon"]'):icon.decompose()
