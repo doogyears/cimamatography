@@ -54,3 +54,7 @@ body,body *{color:#354ec2!important}
 
 /* Keep the home title readable over its dark photograph. */
 .home-page .home-hero h1{color:#fff!important}
+
+/* Make the home-page menu icon visible over the dark studio photo. */
+.home-page .site-menu summary span{width:30px;height:2px;background:#fff}
+.home-page .site-menu[open] summary span:nth-child(2){opacity:0}
