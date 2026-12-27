@@ -25,7 +25,8 @@ meta={
  'works':('Works — sima omarkulova','Explore paintings, felt works and the drawing collection Muha and his dog Praya by Sima (Symbat) Omarkulova, artist and writer from Almaty.'),
  'about':('sima omarkulova — Artist & Writer','Meet sima omarkulova (Symbat Omarkulova; Сима Омаркулова, Сымбат Омаркулова), an Almaty artist, writer and co-creator of TARTPA.'),
  'exhibitions':('Erikken · Staying Alive — sima omarkulova','Explore Erikken / Staying Alive, an exhibition by sima omarkulova at Tereze coffee, Almaty. Read the illustrated guide and discover paintings and felt works.'),
- 'projects':('Books, Cinema & Projects — sima omarkulova','Books, illustration, cinema-themed paper products, film photography and women’s cinema projects by sima omarkulova, co-creator of TARTPA.'),
+ 'projects':('Projects — sima omarkulova','Cinema, workshops, film photography and shared creative projects by sima omarkulova.'),
+ 'books':('Books — sima omarkulova','Books written by sima omarkulova, and bilingual Kazakh and English stories from Tartpa.'),
  'contact':('Contact — sima omarkulova','Contact sima omarkulova about artworks, illustration, books and creative collaborations. Find her email and official social profile.')}
 for name,(title,desc) in meta.items():
  p=dist/name/'index.html'; s=BeautifulSoup(p.read_text(),'html.parser')
@@ -41,12 +42,13 @@ for name,(title,desc) in meta.items():
  url=base+'/'+name
  graph=[person,site,{'@type':'ProfilePage' if name=='about' else 'CollectionPage' if name in ['works','projects','exhibitions','press'] else 'ContactPage','@id':url+'#page','url':url,'name':title,'description':desc,'inLanguage':'en','isPartOf':{'@id':site['@id']},'about':{'@id':person['@id']},**({'mainEntity':{'@id':person['@id']}} if name=='about' else {})}]
  if name=='works':graph.extend(schemawork(w) for w in works)
- if name in ['press','projects','about']:
+ if name in ['press','projects','about','books']:
   press=json.loads((root/'scripts/press.json').read_text())
   graph[0]={**person,'subjectOf':[{'@type':'Article','url':entry[3],'name':entry[2],'publisher':{'@type':'Organization','name':entry[0]}} for entry in press]}
- if name=='projects':
+ if name=='books':
   for title,year,coauthor,illustrator,citations in [('Знакомьтесь! Батыр','2022',None,'Aigerim Amanchiyeva',[press[1][3],press[2][3]]),('Сәлем, Алматы!','2023','Gulnar Nauryzbai','Katya Bolatova',[press[0][3]])]:
-   graph.append({'@type':'Book','name':title,'datePublished':year,'url':base+'/projects#books','author':[{'@id':person['@id']}]+([{'@type':'Person','name':coauthor}] if coauthor else []),'illustrator':{'@type':'Person','name':illustrator},'citation':citations})
+   graph.append({'@type':'Book','name':title,'datePublished':year,'url':base+'/books#books','author':[{'@id':person['@id']}]+([{'@type':'Person','name':coauthor}] if coauthor else []),'illustrator':{'@type':'Person','name':illustrator},'citation':citations})
+  graph.extend([{'@type':'Book','name':'ою туралы хикая!','alternateName':'Oyu who lost itself','url':'https://tartpa.kz/tproduct/489428884-712981634164-oyu-turali-hikaya','inLanguage':['kk','en'],'description':'A bilingual Kazakh and English story about little Oyu, who lives with a sheep and, when the sheep is gone, starts looking for a new home. An existential quest for both children and adults.'},{'@type':'Book','name':'аяз апа ертегі <3','alternateName':'The story of Ayaz Apa','url':'https://tartpa.kz/tproduct/489428884-510847043724-ayaz-apa-erteg-lt3','inLanguage':['kk','en'],'description':'A new edition of Tartpa’s first children’s story, originally made in 2021. Published in Kazakh and English. Tells the story of Ayaz Apa, who finds out that Ata lied to the kids, saying he made the presents, while the truth is that it was completely her work.'}])
 
  tags=f'<link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:site_name" content="sima omarkulova"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{base}/images/wall/4337.webp"><meta property="og:image:alt" content="It was never Coca-Cola by sima omarkulova"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)}</script>'
  s.head.append(BeautifulSoup(tags,'html.parser'));p.write_text(str(s))
@@ -68,7 +70,7 @@ urls=[base+'/'+n for n in meta]+[base+'/works/'+w['id'] for w in works]
 llms='# sima omarkulova\n\n> Official portfolio of sima omarkulova (full name: Symbat Omarkulova), artist and writer from Almaty, Kazakhstan. Russian names: Сима Омаркулова and Сымбат Омаркулова. Also known online as cimamatography.\n\nShe works with painting, felt, illustration, children’s books and cinema-themed projects, and co-runs TARTPA.\n\n## Portfolio\n'+''.join(f'- [{t}]({base}/{n}): {d}\n' for n,(t,d) in meta.items())+'\n## Artworks\n'+''.join(f'- [{w["title"]}]({base}/works/{w["id"]}): {schemawork(w)["description"]}\n' for w in works)+'\n## Source material\n- [Exhibition brochure]('+base+'/documents/erikken-brochure.pdf): original illustrated exhibition guide.\n- [Original portfolio](https://radiocimamatography.tilda.ws/): earlier artist portfolio.\n- [Instagram](https://www.instagram.com/cimamatography/): artist’s social profile.\n\nArtwork numbers are portfolio references, not titles when a title has not been supplied. The exhibition guide lists 16 September – 25 October without a year; no year is inferred.\n'
 (dist/'llms.txt').write_text(llms)
 full=llms+'\n## Portfolio text\n'
-for name in ['about','projects','exhibitions','contact','press']:
+for name in ['about','books','projects','exhibitions','contact','press']:
  s=BeautifulSoup((dist/name/'index.html').read_text(),'html.parser');full+='\n### '+name.title()+'\nSource: '+base+'/'+name+'\n\n'+s.main.get_text(' ',strip=True)+'\n'
 (dist/'llms-full.txt').write_text(full)
 print(f'Generated metadata, {len(works)} artwork pages, sitemap and LLM reference files.')

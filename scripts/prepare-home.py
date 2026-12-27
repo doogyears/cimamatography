@@ -28,7 +28,7 @@ for p in dist.rglob('index.html'):
  page=BeautifulSoup(p.read_text(),'html.parser');header=page.header
  if header:
   header.clear();header['class']=['site-header']
-  header.append(BeautifulSoup('''<a class="wordmark" aria-label="sima omarkulova — home" href="/">sima omarkulova</a><details class="site-menu"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Main navigation"><a href="/">Home</a><a href="/works">Works</a><a href="/exhibitions">Exhibitions</a><a href="/projects">Projects</a><a href="/press">Press</a><a href="/contact">Contact</a><a href="/about">About</a></nav></details>''','html.parser'))
+  header.append(BeautifulSoup('''<a class="wordmark" aria-label="sima omarkulova — home" href="/">sima omarkulova</a><details class="site-menu"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Main navigation"><a href="/">Home</a><a href="/works">Works</a><a href="/books">Books</a><a href="/exhibitions">Exhibitions</a><a href="/projects">Projects</a><a href="/press">Press</a><a href="/contact">Contact</a><a href="/about">About</a></nav></details>''','html.parser'))
  for a in page.select('a[href="/#about"]'):a['href']='/about'
  for script in page.select('script[src^="/app.js"]'):script['src']='/app.js?v=sold-only'
  for css in page.select('link[href^="/style.css"]'):css['href']='/style.css?v=preview-captions'
