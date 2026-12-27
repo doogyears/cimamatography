@@ -17,3 +17,7 @@
 .erikken-page .installation-photo:first-child img{object-position:center 65%}
 .erikken-page .installation-photo:nth-child(4) img{object-position:center 60%}
 @media(max-width:650px){.erikken-page #exhibitions{padding:22px 18px 52px}.erikken-page .eyebrow{margin-bottom:28px}.erikken-page .exhibition-intro{margin-bottom:34px}.erikken-page .exhibition-details{gap:26px;flex-wrap:wrap}.erikken-page .exhibition-details dd{font-size:14px}.erikken-page .installation-gallery{gap:10px}.erikken-page .installation-photo{aspect-ratio:1/1}.erikken-page .installation-photo-wide{aspect-ratio:4/3}}
+.erikken-page .exhibition-story{max-width:760px;margin:0 0 54px;padding-top:4px}
+.erikken-page .exhibition-story h2{font-size:clamp(28px,4vw,42px);font-weight:400;letter-spacing:-.035em;margin:0 0 14px;color:var(--blue)}
+.erikken-page .exhibition-story p{max-width:720px;margin:0;font:16px/1.75 Arial,sans-serif;color:var(--blue)}
+@media(max-width:650px){.erikken-page .exhibition-story{margin-bottom:32px}.erikken-page .exhibition-story p{font-size:15px;line-height:1.7}}
