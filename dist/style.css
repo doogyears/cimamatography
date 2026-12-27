@@ -71,3 +71,5 @@ body,body *{color:#354ec2!important}
 .press-page .press-read{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:9px 13px;border:1px solid #354ec2;color:#354ec2!important;font:12px/1.2 Arial,sans-serif;text-decoration:none}
 .press-page .press-read:hover,.press-page .press-read:focus-visible{background:#354ec2;color:#fff!important}
 @media(max-width:650px){.press-page .press-grid{gap:16px}.press-page .press-grid article{padding:12px}.press-page .press-grid article>p:not(.eyebrow){font-size:15px}.press-page .press-image-link{margin-bottom:14px}}
+
+.site-header{display:flex;justify-content:flex-end}
