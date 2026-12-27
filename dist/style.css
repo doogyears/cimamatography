@@ -51,3 +51,6 @@ body,body *{text-transform:lowercase!important}
 .preview-figure{margin:0;width:100%;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}.preview-figure .preview-photo{min-height:0;flex:0 1 auto;max-width:100%;object-fit:contain}.preview-caption{flex:0 0 auto;width:100%;max-width:700px;font:13px/1.5 Arial,sans-serif;color:#6f6d64;max-height:25%;overflow-y:auto}.preview-caption[hidden]{display:none}.preview-caption strong{font-weight:500;color:#242420}
 /* Blue lettering throughout the portfolio, on its warm ivory background. */
 body,body *{color:#354ec2!important}
+
+/* Keep the home title readable over its dark photograph. */
+.home-page .home-hero h1{color:#fff!important}
