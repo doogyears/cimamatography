@@ -5,7 +5,7 @@ const wallPath=id=>`/images/wall/${id}.webp`;
 
 const labels={painting:'Painting',textile:'Felt',drawing:'Drawing'};
 const gallery=document.querySelector('#works .gallery'),dialog=document.querySelector('dialog');
-let filter=location.hash==='#illustrations'?'illustration':'all',current,opener;
+let filter=location.hash==='#illustrations'?'illustration':'painting',current,opener;
 const imagePath=id=>`/images/DSCF${id}.webp`;
 const pageTitle=document.title;
 const count=document.querySelector('.filters sup');if(count)count.textContent=works.length+document.querySelectorAll('#illustrations img').length;
